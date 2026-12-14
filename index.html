@@ -8,6 +8,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Daily Pull">
 <meta name="theme-color" content="#0d1412">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Daily Pull</title>
 <meta name="claude:search" content="Daily Pull is a habit game for exercise and eating well. Each day you tap up to three check-ins, keep a streak with shields, beat a weekly three-workout boss, and earn card packs to rip open. It looks like a dark mobile app with a binder of 72 nature cards in five rarities and six art styles, including holo, pixel, sketch, night and gold versions. Also called a habit tracker, streak tracker or fitness gacha.">
 <style>
@@ -15,7 +18,8 @@
 --C:#9aa7a0;--U:#5ad19a;--R:#58a6ff;--E:#c07bff;--L:#ffc857}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overscroll-behavior:none}
+html{-webkit-text-size-adjust:100%}
+html,body{margin:0;height:100%;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;background:var(--bg);color:var(--text);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overscroll-behavior:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
 #app{max-width:480px;margin:0 auto;min-height:100%;padding:calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 92px)}
 header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
@@ -207,7 +211,7 @@ nav button.on i{filter:none}
 .stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px}
 .stat b{display:block;font-size:26px}
 .stat small{color:var(--mute);font-size:12px}
-input,textarea{font:inherit;width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:12px;color:var(--text);padding:12px}
+input,textarea{-webkit-user-select:text;user-select:text;font:inherit;width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:12px;color:var(--text);padding:12px}
 .row{display:flex;gap:8px}.row>*{flex:1}
 details summary{font-weight:700;cursor:pointer}
 details p,details li{color:#c3d0c9;font-size:14px}
@@ -562,6 +566,7 @@ function summary(){
 function share(){
  const w=weekStats(today()),st=streak();
  const txt=`Daily Pull scorecard, week of ${w.start.toLocaleDateString(undefined,{month:'short',day:'numeric'})}\nMoved: ${w.active}/7 days\nFull workouts: ${w.full}/3 ${w.full>=3?'✅':''}\nProtein first: ${w.protein}/7\n${S.rule}: ${w.rule}/7\nStreak: ${st} day${st===1?'':'s'}\nCards: ${owned()}/${TOTAL}`;
+ if(navigator.share){try{navigator.share({text:txt}).catch(e=>{if(!e||e.name!=='AbortError')copyBox('This week\'s scorecard',txt)});return}catch(_){}}
  copyBox('This week\'s scorecard',txt);
 }
 document.addEventListener('click',e=>{
@@ -595,6 +600,8 @@ function copyBox(title,txt){sheet('<b>'+title+'</b><textarea id="cb" rows="7" re
 /* ---------- boot ---------- */
 function boot(){for(const k in S.cards)if(!S.cards[k].v)S.cards[k].v={};checkSets();const notes=reconcile();save();render();notes.slice(-2).forEach((n,i)=>setTimeout(()=>toast(n),400+i*500))}
 boot();
+try{if(location.protocol==='https:'&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(_){}
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(_){}
 let lastDay=key(today());
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&key(today())!==lastDay){lastDay=key(today());edit=0;boot()}});
 </script>

@@ -17,6 +17,8 @@ You can fill in yesterday if you forgot, but nothing older.
 ## Files
 
 - `index.html` is the whole app. There is nothing to install or build.
+- `manifest.webmanifest`, `sw.js` and the icon files let a phone add it to the home screen and run it full screen, including offline.
+- `netlify.toml` holds the hosting settings.
 
 ## Where progress is saved
 
