@@ -345,7 +345,7 @@ if(!S||S.v!==1)S=fresh();
 const save=()=>store.set(JSON.stringify(S));
 const day=k=>S.days[k]||(S.days[k]={move:0,protein:false,rule:false,g:{}});
 const wk=k=>S.weeks[k]||(S.weeks[k]={});
-let tab='today',edit=0; // edit: 0 today, 1 yesterday
+let tab='today',edit=0,peek=false; // edit: 0 today, 1 yesterday
 
 function reconcile(){
  const lim=key(addDays(today(),-2));const notes=[];let d=addDays(parse(S.recon),1);
@@ -489,14 +489,15 @@ function vPacks(){
 }
 function vColl(){
  const n=owned(),stn=styleTotal(),max=TOTAL*SORD.length;
- let h=`<header><h1>Binder</h1><div class="chips"><div class="chip">${n}/${TOTAL}</div></div></header><div class="panel"><b>${n} of ${TOTAL} cards</b> <span class="mut">· ${stn} of ${max} styles</span><div class="bar"><i style="width:${n/TOTAL*100}%"></i></div><p class="mut" style="margin:8px 0 0">Every card comes in six art styles. The dots under a card show which you have.</p></div>`;
+ let h=`<header><h1>Binder</h1><div class="chips"><div class="chip">${n}/${TOTAL}</div></div></header><div class="panel"><b>${n} of ${TOTAL} cards</b> <span class="mut">· ${stn} of ${max} styles</span><div class="bar"><i style="width:${n/TOTAL*100}%"></i></div><p class="mut" style="margin:8px 0 0">Every card comes in six art styles. The dots under a card show which you have.</p><button class="btn" data-a="peek">${peek?'Back to my binder':'Preview every card unlocked'}</button></div>`;
+ if(peek)h+=`<div class="panel warn">Preview mode: every card is shown, and you can tap one to see all six styles. This does not change your collection.</div>`;
  h+=`<h2>Sets</h2><div class="panel">${Object.keys(BIO).map(b=>{const set=CARDS.filter(c=>c.b===b),have=set.filter(c=>S.cards[c.id]).length;return `<div class="setrow"><b>${BIO[b]}</b><div class="bar"><i style="width:${have/set.length*100}%"></i></div><span>${have}/${set.length}${have===set.length?' ✓':''}</span></div>`}).join('')}<p class="mut" style="margin:8px 0 0">Finish a set for a Gold Pack.</p></div>`;
  for(const r of ORDER.slice().reverse()){const set=CARDS.filter(c=>c.r===r),have=set.filter(c=>S.cards[c.id]).length;
-  h+=`<h2 style="color:var(--${r})">${RN[r]} · ${have}/${set.length}</h2><div class="grid">${set.map(c=>{const o=S.cards[c.id],ss=styles(c.id);return o?`<button data-a="show" data-v="${c.id}">${o.n>1?`<span class="cnt">×${o.n}</span>`:''}${cardHTML(c,best(c.id))}<div class="sty">${SORD.map(s=>`<i class="${ss.includes(s)?'on':''}"></i>`).join('')}</div></button>`:`<div><div class="card locked"><div class="inner">?</div></div><div class="sty">${SORD.map(()=>'<i></i>').join('')}</div></div>`}).join('')}</div>`}
+  h+=`<h2 style="color:var(--${r})">${RN[r]} · ${have}/${set.length}</h2><div class="grid">${set.map(c=>{const o=S.cards[c.id],ss=styles(c.id);return (o||peek)?`<button data-a="show" data-v="${c.id}">${o&&o.n>1?`<span class="cnt">×${o.n}</span>`:''}${cardHTML(c,o?best(c.id):'st')}<div class="sty">${SORD.map(s=>`<i class="${ss.includes(s)?'on':''}"></i>`).join('')}</div></button>`:`<div><div class="card locked"><div class="inner">?</div></div><div class="sty">${SORD.map(()=>'<i></i>').join('')}</div></div>`}).join('')}</div>`}
  return h;
 }
-function showCardModal(id,st){const c=CARDS[id-1],o=S.cards[id],ss=styles(id);st=ss.includes(st)?st:best(id);
- $('#modal').innerHTML=`<div style="width:min(78vw,320px)"><div data-x>${cardHTML(c,st)}</div><div class="schips">${SORD.map(s=>`<button class="${s===st?'on':''}" data-a="vst" data-v="${id}:${s}" ${ss.includes(s)?'':'disabled'}>${STY[s].n}${cnt(o,s)>1?' ×'+cnt(o,s):''}</button>`).join('')}</div><p class="mut" style="text-align:center">${ss.length} of ${SORD.length} styles · tap the card to close</p></div>`;$('#modal').className='show'}
+function showCardModal(id,st){const c=CARDS[id-1],o=S.cards[id]||{n:0,f:0,v:{}},own=styles(id),ss=peek?SORD:own;st=ss.includes(st)?st:best(id);
+ $('#modal').innerHTML=`<div style="width:min(78vw,320px)"><div data-x>${cardHTML(c,st)}</div><div class="schips">${SORD.map(s=>`<button class="${s===st?'on':''}" data-a="vst" data-v="${id}:${s}" ${ss.includes(s)?'':'disabled'}>${STY[s].n}${cnt(o,s)>1?' ×'+cnt(o,s):''}</button>`).join('')}</div><p class="mut" style="text-align:center">${peek?'Preview · you own '+own.length+' of '+SORD.length+' styles':own.length+' of '+SORD.length+' styles'} · tap the card to close</p></div>`;$('#modal').className='show'}
 function vProg(){
  const st=streak(),L=level(),full=Object.values(S.days).filter(d=>d.move===2).length,act=Object.values(S.days).filter(d=>d.move>=1).length,W=S.weights;
  let h=`<header><h1>Progress</h1><div class="chips"><div class="chip">${L.name}</div></div></header><div class="stats">
@@ -572,7 +573,7 @@ function share(){
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,v=b.dataset.v;
  const k=key(addDays(today(),-edit));
- if(a==='tab'){tab=v;render();window.scrollTo(0,0)}
+ if(a==='tab'){tab=v;peek=false;render();window.scrollTo(0,0)}
  else if(a==='edit'){edit=+v;render()}
  else if(a==='move'){const r=day(k);r.move=r.move===+v?0:+v;if(r.move)buzz(20);settle(k);render()}
  else if(a==='flag'){const r=day(k);r[v]=!r[v];if(r[v])buzz(20);settle(k);render()}
@@ -581,6 +582,7 @@ document.addEventListener('click',e=>{
  else if(a==='closeov'){$('#ov').className='';$('#ov').innerHTML='';OP=null;render()}
  else if(a==='buy'){if(S.shards>=SHARD_PACK){S.shards-=SHARD_PACK;give('std','Traded shards');save();toast('🌲 Trail Pack added');render()}}
  else if(a==='show'){showCardModal(+v)}
+ else if(a==='peek'){peek=!peek;render()}
  else if(a==='vst'){const q=v.split(':');showCardModal(+q[0],q[1])}
  else if(a==='share'){share()}
  else if(a==='weigh'){const w=parseFloat($('#wt').value);if(!(w>50&&w<700)){toast('Enter a weight in pounds');return}const tk=key(today());S.weights=S.weights.filter(x=>x.d!==tk);S.weights.push({d:tk,w:Math.round(w*10)/10});save();toast('Logged');render()}
