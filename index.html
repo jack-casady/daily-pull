@@ -339,10 +339,11 @@ const nice=d=>d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:
 const KEY='dailypull.v1';
 let mem=null;
 const store={get(){try{return localStorage.getItem(KEY)}catch(e){return mem}},set(v){mem=v;try{localStorage.setItem(KEY,v)}catch(e){}}};
-function fresh(){return{v:1,start:key(today()),recon:key(addDays(today(),-1)),rule:'Kitchen closed after dinner',days:{},packs:[{t:'std',why:'Welcome pack'}],cards:{},shards:0,shields:1,weeks:{},ms:{},best:0,weights:[],opened:0,mute:false}}
+function fresh(){return{v:1,fresh:true,ts:0,start:key(today()),recon:key(addDays(today(),-1)),rule:'Kitchen closed after dinner',days:{},packs:[{t:'std',why:'Welcome pack'}],cards:{},shards:0,shields:1,weeks:{},ms:{},best:0,weights:[],opened:0,mute:false}}
 let S;try{S=JSON.parse(store.get())}catch(e){}
 if(!S||S.v!==1)S=fresh();
-const save=()=>store.set(JSON.stringify(S));
+const bornFresh=!!S.fresh;
+const save=(touch=true)=>{if(touch){S.ts=Date.now();delete S.fresh}store.set(JSON.stringify(S));if(touch)cloudPush()};
 const day=k=>S.days[k]||(S.days[k]={move:0,protein:false,rule:false,g:{}});
 const wk=k=>S.weeks[k]||(S.weeks[k]={});
 let tab='today',edit=0,peek=false; // edit: 0 today, 1 yesterday
@@ -508,9 +509,9 @@ function vProg(){
  h+=`<h2>Weigh-in (once a week is plenty)</h2><div class="panel">`;
  if(W.length){const a=W[0].w,b=W[W.length-1].w,df=b-a;h+=`<div class="task"><div class="tx"><b>${b} lb</b><small>${W.length>1?(df>0?'+':'')+df.toFixed(1)+' lb since '+nice(parse(W[0].d)):'First entry '+nice(parse(W[0].d))}</small></div>${spark(W)}</div>`}
  h+=`<div class="row" style="margin-top:10px"><input id="wt" type="number" inputmode="decimal" step="0.1" placeholder="Weight in lb"><button class="btn" style="margin:0" data-a="weigh">Log</button></div></div>`;
- h+=`<h2>Settings</h2><div class="panel"><label class="mut">My one rule</label><div class="row" style="margin-top:6px"><input id="rule" value="${esc(S.rule)}" maxlength="40"><button class="btn" style="margin:0;flex:none;width:80px" data-a="rule">Save</button></div>
+ h+=`<h2>Settings</h2><div class="panel"><p class="mut" style="margin:0 0 12px">${cloudLabel()}</p><label class="mut">My one rule</label><div class="row" style="margin-top:6px"><input id="rule" value="${esc(S.rule)}" maxlength="40"><button class="btn" style="margin:0;flex:none;width:80px" data-a="rule">Save</button></div>
  <button class="btn" data-a="mute">Sound: ${S.mute?'off':'on'}</button><button class="btn" data-a="export">Back up my progress</button><button class="btn" data-a="import">Restore from backup</button><button class="btn" style="color:#e88" data-a="reset">Start over</button></div>`;
- h+=`<div class="panel"><details><summary>How the game works</summary><ul><li>Move 10+ minutes and the day counts. That earns a Trail Pack and keeps the streak.</li><li>A full workout adds a Silver Pack. Three in a week (Mon to Sun) beats the boss for a Gold Pack.</li><li>Protein-first and your one rule each pay ${PAY} shards. All three in a day pays ${PAY} more. ${SHARD_PACK} shards buys a pack.</li><li>Miss a day and a shield covers it automatically. Miss two in a row and the streak resets, shield or not.</li><li>Five days moved in a week makes it a solid week and earns a shield (you can hold ${MAX_SHIELDS}). Solid weeks are what raise your level.</li><li>You can fill in yesterday, but nothing older.</li><li>${TOTAL} cards in 5 rarities, and each one comes in 6 art styles: Standard, Holo, Pixel, Field Sketch, Nightfall and Gilded. Special styles show up more as your streak grows, and every ${CHASE}th pack guarantees one.</li><li>One rare-or-better card is featured each day and is boosted in that day's packs.</li><li>Finishing a set (Forest, Meadow, Freshwater, Coast, Sky, High Country) pays a Gold Pack.</li><li>Your progress is saved in this browser on this device, so back it up now and then.</li></ul></details></div>`;
+ h+=`<div class="panel"><details><summary>How the game works</summary><ul><li>Move 10+ minutes and the day counts. That earns a Trail Pack and keeps the streak.</li><li>A full workout adds a Silver Pack. Three in a week (Mon to Sun) beats the boss for a Gold Pack.</li><li>Protein-first and your one rule each pay ${PAY} shards. All three in a day pays ${PAY} more. ${SHARD_PACK} shards buys a pack.</li><li>Miss a day and a shield covers it automatically. Miss two in a row and the streak resets, shield or not.</li><li>Five days moved in a week makes it a solid week and earns a shield (you can hold ${MAX_SHIELDS}). Solid weeks are what raise your level.</li><li>You can fill in yesterday, but nothing older.</li><li>${TOTAL} cards in 5 rarities, and each one comes in 6 art styles: Standard, Holo, Pixel, Field Sketch, Nightfall and Gilded. Special styles show up more as your streak grows, and every ${CHASE}th pack guarantees one.</li><li>One rare-or-better card is featured each day and is boosted in that day's packs.</li><li>Finishing a set (Forest, Meadow, Freshwater, Coast, Sky, High Country) pays a Gold Pack.</li><li>${CLOUD.state==='on'?'Your progress is saved to your Claude account.':'Your progress is saved in this browser on this device, so back it up now and then.'}</li></ul></details></div>`;
  return h;
 }
 function spark(W){if(W.length<2)return'';const v=W.slice(-16).map(x=>x.w),mn=Math.min(...v),mx=Math.max(...v),s=mx-mn||1;const pts=v.map((y,i)=>(i/(v.length-1)*96+2).toFixed(1)+','+(34-(y-mn)/s*28).toFixed(1)).join(' ');return `<svg width="100" height="40" viewBox="0 0 100 40"><polyline points="${pts}" fill="none" stroke="#7ee0a1" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`}
@@ -599,13 +600,56 @@ $('#modal').addEventListener('click',e=>{if(e.target.id==='modal'||e.target.clos
 function sheet(h){$('#modal').innerHTML='<div class="panel" style="width:100%;max-width:420px;margin:0">'+h+'<button class="btn" data-x>Close</button></div>';$('#modal').className='show'}
 function copyBox(title,txt){sheet('<b>'+title+'</b><textarea id="cb" rows="7" readonly style="margin-top:10px;font-size:13px">'+esc(txt)+'</textarea><button class="btn pri" data-a="copy">Copy</button>')}
 
+/* ---------- account sync (runs only when the page is opened inside Claude) ---------- */
+const CLOUD={ref:null,state:'off',busy:false,dirty:false,timer:null,pulled:false};
+const cloudLabel=()=>({on:'✓ Saved to your Claude account. Your progress follows you between devices.',connecting:'Connecting to your Claude account…',local:'Saved on this device only right now. Your account could not be reached; it will retry.',off:'Saved in this browser on this device.'}[CLOUD.state]);
+const withTimeout=(p,ms)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Error('timeout')),ms))]);
+function cloudPush(){if(CLOUD.state!=='on')return;clearTimeout(CLOUD.timer);CLOUD.timer=setTimeout(cloudWrite,900)}
+async function cloudWrite(){
+ if(CLOUD.state!=='on')return;if(CLOUD.busy){CLOUD.dirty=true;return}
+ CLOUD.busy=true;CLOUD.dirty=false;
+ try{await CLOUD.ref.set({json:JSON.stringify(S),ts:S.ts||0})}catch(e){CLOUD.state='local';if(tab==='prog'&&!OP)render()}
+ CLOUD.busy=false;if(CLOUD.dirty)cloudWrite();
+}
+function adopt(R){S=R;for(const k in S.cards)if(!S.cards[k].v)S.cards[k].v={};delete S.fresh;reconcile();store.set(JSON.stringify(S));render();toast('Progress loaded from your account')}
+async function cloudPull(){
+ if(!CLOUD.ref||OP)return;
+ try{
+  const snap=await withTimeout(CLOUD.ref.get(),10000);
+  if(OP)return;
+  if(snap.exists){
+   let R=null;try{R=JSON.parse(snap.data().json)}catch(_){}
+   CLOUD.state='on';
+   if(R&&R.v===1){const rt=R.ts||0,lt=S.ts||0;
+    if((!CLOUD.pulled&&bornFresh)||rt>lt)adopt(R);
+    else if(lt>rt)cloudPush();}
+   else if(!S.fresh)cloudPush();
+   CLOUD.pulled=true;return}
+  if(snap.metadata&&snap.metadata.fromCache){CLOUD.state='local';return}
+  CLOUD.state='on';CLOUD.pulled=true;if(!S.fresh)cloudPush();
+ }catch(e){CLOUD.state='local'}
+}
+async function cloudInit(){
+ try{
+  if(!window.claude||typeof window.claude.use!=='function')return;
+  CLOUD.state='connecting';
+  const got=await Promise.all([window.claude.use('db'),window.claude.use('user')]),db=got[0],user=got[1];
+  if(!db||!user){CLOUD.state='off';return}
+  const id=await user.id();if(!id){CLOUD.state='off';return}
+  CLOUD.ref=db.doc('data/users/'+id+'/save');
+  await cloudPull();
+ }catch(e){CLOUD.state=CLOUD.ref?'local':'off'}
+ if(tab==='prog'&&!OP)render();
+}
+
 /* ---------- boot ---------- */
-function boot(){for(const k in S.cards)if(!S.cards[k].v)S.cards[k].v={};checkSets();const notes=reconcile();save();render();notes.slice(-2).forEach((n,i)=>setTimeout(()=>toast(n),400+i*500))}
+function boot(){for(const k in S.cards)if(!S.cards[k].v)S.cards[k].v={};checkSets();const notes=reconcile();save(false);render();notes.slice(-2).forEach((n,i)=>setTimeout(()=>toast(n),400+i*500))}
 boot();
+cloudInit();
 try{if(location.protocol==='https:'&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(_){}
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(_){}
 let lastDay=key(today());
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&key(today())!==lastDay){lastDay=key(today());edit=0;boot()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(key(today())!==lastDay){lastDay=key(today());edit=0;boot()}if(CLOUD.ref)cloudPull().then(()=>{if(tab==='prog'&&!OP)render()})});
 </script>
 </body>
 </html>
