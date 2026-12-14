@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="Daily Pull">
 <meta name="theme-color" content="#0d1412">
 <title>Daily Pull</title>
-<meta name="claude:search" content="Daily Pull is a habit game for exercise and eating well. Each day you tap up to three check-ins, keep a streak with shields, beat a weekly three-workout boss, and earn card packs to rip open. It looks like a dark mobile app with a collectible card binder of 72 nature cards in five rarities. Also called a habit tracker, streak tracker or fitness gacha.">
+<meta name="claude:search" content="Daily Pull is a habit game for exercise and eating well. Each day you tap up to three check-ins, keep a streak with shields, beat a weekly three-workout boss, and earn card packs to rip open. It looks like a dark mobile app with a binder of 72 nature cards in five rarities and six art styles, including holo, pixel, sketch, night and gold versions. Also called a habit tracker, streak tracker or fitness gacha.">
 <style>
 :root{--bg:#0d1412;--panel:#16201c;--panel2:#1c2823;--line:#27362f;--text:#e9f0ec;--mute:#8fa39a;--acc:#7ee0a1;--amber:#ffc857;--flame:#ff8a4c;
 --C:#9aa7a0;--U:#5ad19a;--R:#58a6ff;--E:#c07bff;--L:#ffc857}
@@ -90,19 +90,75 @@ nav button.on i{filter:none}
 .pack.summit{--a:#b07bff;--b:#1d2a6b;--fg:#fff}
 
 /* cards */
-.card{--rc:var(--C);aspect-ratio:5/7;border-radius:7%/5%;padding:4.5%;background:linear-gradient(160deg,var(--rc),#111 140%);position:relative;overflow:hidden;box-shadow:0 8px 20px #0008;container-type:inline-size;text-align:left}
-.card .inner{height:100%;border-radius:5%/3.6%;background:#101714;display:flex;flex-direction:column;overflow:hidden;position:relative}
-.card .top{display:flex;justify-content:space-between;align-items:center;padding:5cqw 6cqw 3cqw;font-weight:800;font-size:7.4cqw;line-height:1.1}
+.card{--rc:var(--C);--s1:#9fd8c4;--s2:#e9f4d6;--g1:#5c9a78;--g2:#2f6b4f;--g3:#174232;--sun:#fff4c2;--ink:#e9f0ec;--sub:#b9c7c0;--in:#101714;aspect-ratio:5/7;border-radius:7%/5%;padding:4.5%;background:linear-gradient(160deg,var(--rc),#111 140%);position:relative;overflow:hidden;box-shadow:0 8px 20px #0008;container-type:inline-size;text-align:left;color:var(--ink)}
+.card .inner{height:100%;border-radius:5%/3.6%;background:var(--in);display:flex;flex-direction:column;overflow:hidden;position:relative}
+.card .top{display:flex;justify-content:space-between;align-items:center;padding:5cqw 6cqw 3cqw;font-weight:800;font-size:7.4cqw;line-height:1.1;position:relative;z-index:2}
 .card .top s{text-decoration:none;font-size:4.6cqw;color:var(--rc);letter-spacing:.08em;text-transform:uppercase;flex:none;margin-left:2cqw}
-.card .art{flex:1;margin:0 5cqw;border-radius:4cqw;display:grid;place-items:center;font-size:40cqw;background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--rc) 55%,#fff0),#0b100e 75%);border:1px solid color-mix(in srgb,var(--rc) 60%,#000)}
-.card .art span{filter:drop-shadow(0 4cqw 5cqw #000a)}
-.card .fl{padding:4cqw 6cqw 2cqw;font-size:5.2cqw;color:#b9c7c0;font-style:italic;min-height:19cqw}
-.card .ft{display:flex;justify-content:space-between;padding:0 6cqw 4.5cqw;font-size:4.2cqw;color:var(--mute);letter-spacing:.06em}
+.card .art{flex:1;margin:0 5cqw;border-radius:4cqw;display:grid;place-items:center;position:relative;overflow:hidden;background:linear-gradient(var(--s1),var(--s2));border:1px solid color-mix(in srgb,var(--rc) 60%,#000)}
+.card .art svg{position:absolute;inset:0;width:100%;height:100%}
+.card .em{position:relative;z-index:1;font-size:34cqw;line-height:1;filter:drop-shadow(0 2.5cqw 2.5cqw #0007)}
+.card .em img{width:60cqw;height:60cqw;image-rendering:pixelated;display:block}
+.card .fl{padding:4cqw 6cqw 2cqw;font-size:5.2cqw;color:var(--sub);font-style:italic;min-height:19cqw;position:relative;z-index:2}
+.card .ft{display:flex;justify-content:space-between;padding:0 6cqw 4.5cqw;font-size:4.2cqw;color:var(--mute);letter-spacing:.06em;position:relative;z-index:2}
 .card.rU{--rc:var(--U)}.card.rR{--rc:var(--R)}.card.rE{--rc:var(--E)}.card.rL{--rc:var(--L)}
-.card.foil::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,#ff5e5e55,#ffd95e55,#5eff9c55,#5ecbff55,#c05eff55,#ff5e5e55);background-size:300% 300%;mix-blend-mode:color-dodge;animation:foil 3s linear infinite;pointer-events:none}
-@keyframes foil{from{background-position:0 0}to{background-position:300% 300%}}
+.card.bM{--s1:#8fd0f0;--s2:#f6f0c8;--g1:#a8d672;--g2:#6fb04e;--g3:#3d7a34;--sun:#fff1a8}
+.card.bW{--s1:#a9d6e8;--s2:#e4f2ea;--g1:#4f8f7a;--g2:#3b86b8;--g3:#1f5a86;--sun:#ffffff}
+.card.bC{--s1:#ff9f7a;--s2:#ffe7b8;--g1:#3f9ac0;--g2:#1f6e9c;--g3:#124a70;--sun:#fff3d0}
+.card.bS{--s1:#3f4fb0;--s2:#c9a6e8;--g1:#7f8bd8;--g2:#4a4f9a;--g3:#2a2c66;--sun:#ffffff}
+.card.bP{--s1:#f0a07a;--s2:#f9e0b0;--g1:#8a90b0;--g2:#5a6288;--g3:#2f3656;--sun:#fff0c0}
+/* style: holo */
+.card.holo::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 22%,#ff6b6b55 32%,#ffd95e55 40%,#5eff9c55 48%,#5ecbff55 56%,#c05eff55 64%,transparent 74%) 0 0/260% 100%,radial-gradient(#fff9 .6px,transparent 1.2px) 0 0/9px 9px;mix-blend-mode:screen;animation:foil 3.4s linear infinite;pointer-events:none;z-index:3}
+@keyframes foil{from{background-position:130% 0,0 0}to{background-position:-130% 0,0 0}}
+/* style: pixel */
+.card.px{font-family:"Courier New",ui-monospace,monospace;border-radius:2.5%}
+.card.px .inner,.card.px .art{border-radius:0}
+.card.px .art{background:linear-gradient(var(--s1) 0 28%,var(--s2) 28% 52%,var(--g1) 52% 68%,var(--g2) 68% 84%,var(--g3) 84%)}
+.card.px .art svg{display:none}
+.card.px .art::after{content:"";position:absolute;inset:0;background:linear-gradient(#0002 1px,transparent 1px) 0 0/100% 4cqw,linear-gradient(90deg,#0002 1px,transparent 1px) 0 0/4cqw 100%}
+.card.px .em{filter:drop-shadow(1.5cqw 1.5cqw 0 #0006)}
+.card.px .top{font-size:6cqw;text-transform:uppercase}
+.card.px .fl{font-style:normal;font-size:4.3cqw;text-transform:uppercase}
+/* style: field sketch */
+.card.sk{--ink:#2e281d;--sub:#3f372a;background:#cdbf9f;font-family:"Bradley Hand","Segoe Print","Comic Sans MS",cursive}
+.card.sk .inner{background:linear-gradient(#6f93c044 1px,transparent 1px) 0 0/5cqw 5cqw,linear-gradient(90deg,#6f93c044 1px,transparent 1px) 0 0/5cqw 5cqw,#efe6d0}
+.card.sk .art{background:none;border:1.5px dashed #4a4030}
+.card.sk .art svg *{fill:none;stroke:#4a4030;stroke-width:.9;stroke-linejoin:round}
+.card.sk .em{filter:grayscale(1) contrast(1.7) brightness(.72) drop-shadow(0 0 .5cqw #2e281d) drop-shadow(0 0 .5cqw #2e281d)}
+.card.sk .top s{color:#9a3b2a}
+.card.sk .ft{color:#6a5f4c}
+/* full-art styles */
+.card.full .art{position:absolute;inset:0;margin:0;border:0;border-radius:0}
+.card.full .em{font-size:50cqw;margin-top:-10cqw}
+.card.full .top{text-shadow:0 1px 4px #000}
+.card.full .inner::after{content:"";position:absolute;left:0;right:0;bottom:0;height:45%;background:linear-gradient(transparent,#000d);z-index:1}
+.card.full .fl{margin-top:auto;min-height:0;color:#fff;text-shadow:0 1px 3px #000}
+.card.full .ft{color:#fffb}
+/* style: nightfall */
+.card.nt{--s1:#060a22;--s2:#4a2f78;--g1:#1b2550;--g2:#10183a;--g3:#05081a;--sun:#f6f2d2;--ink:#fff;background:linear-gradient(160deg,#7a6ae0,#0a0c22)}
+.card.nt .art::before{content:"";position:absolute;inset:0;background:radial-gradient(1.2px 1.2px at 12% 10%,#fff,transparent),radial-gradient(1px 1px at 30% 22%,#fff,transparent),radial-gradient(1.4px 1.4px at 48% 8%,#fff,transparent),radial-gradient(1px 1px at 62% 30%,#fff,transparent),radial-gradient(1.2px 1.2px at 88% 14%,#fff,transparent),radial-gradient(1px 1px at 20% 38%,#fff,transparent),radial-gradient(1px 1px at 92% 40%,#fff,transparent),radial-gradient(1.3px 1.3px at 40% 34%,#fff,transparent)}
+.card.nt .em{filter:brightness(0) drop-shadow(0 0 1.5cqw #cdbfff) drop-shadow(0 0 5cqw #7a5cff)}
+.card.nt.sq .em{filter:brightness(.62) saturate(1.3) hue-rotate(-18deg) drop-shadow(0 0 5cqw #7a5cff)}
+/* style: gilded */
+.card.gd{--ink:#f6dc8a;background:linear-gradient(135deg,#fff1b0,#b8860b 38%,#fff1b0 58%,#8a6508)}
+.card.gd .art{background:radial-gradient(circle at 50% 38%,#33270a,#000 78%)}
+.card.gd .art svg *{fill:none;stroke:#d9a93a;stroke-width:.7}
+.card.gd .em{filter:grayscale(1) sepia(1) saturate(3.5) hue-rotate(-12deg) brightness(1.15) drop-shadow(0 0 4cqw #ffd76a88)}
+.card.gd .top s{color:#ffe08a}
+.card.gd .fl{color:#f6dc8a}
+.card.gd::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,#fff7 50%,transparent 65%);background-size:250% 100%;animation:shine 2.6s linear infinite;mix-blend-mode:overlay;pointer-events:none;z-index:3}
 .card.locked{background:#1a2420;box-shadow:none}
 .card.locked .inner{background:#121a17;display:grid;place-items:center;color:#31423a;font-weight:800;font-size:26cqw}
+.sty{display:flex;gap:3px;justify-content:center;margin-top:5px}
+.sty i{width:6px;height:6px;border-radius:50%;background:#2a3a33}
+.sty i.on{background:var(--amber)}
+.schips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px}
+.schips button{padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-size:13px;font-weight:600}
+.schips button.on{background:var(--text);color:#0d1412}
+.schips button:disabled{opacity:.35}
+.feat{display:flex;gap:14px;align-items:center}
+.feat .card{width:36%;flex:none}
+.setrow{display:flex;align-items:center;gap:10px;margin:9px 0;font-size:14px}
+.setrow b{width:104px;flex:none}.setrow .bar{flex:1;margin:0}.setrow span{width:44px;text-align:right;color:var(--mute);font-size:12px;flex:none}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .grid button{display:block;width:100%;position:relative;padding:0}
 .cnt{position:absolute;right:-4px;top:-6px;background:var(--panel2);border:1px solid var(--line);border-radius:999px;font-size:11px;font-weight:700;padding:1px 7px;z-index:2}
@@ -159,7 +215,7 @@ details ul{padding-left:18px;margin:8px 0 0}
 .mut{color:var(--mute);font-size:13px}
 #modal{position:fixed;inset:0;background:#000c;z-index:15;display:none;place-items:center;padding:30px}
 #modal.show{display:grid}
-#modal .card{width:min(78vw,320px)}
+
 </style>
 </head>
 <body>
@@ -248,7 +304,11 @@ const CARDS=[
 ['L','🫎','Bull Moose','Nobody tells him when to move.'],
 ['L','🐋','Humpback','Crosses an ocean on schedule.'],
 ['L','🦅','Bald Eagle','Came back from almost nothing.']
-].map((c,i)=>({id:i+1,r:c[0],e:c[1],n:c[2],f:c[3]}));
+].map((c,i)=>({id:i+1,r:c[0],e:c[1],n:c[2],f:c[3],b:'FFFFFMMFMMMWWWCCMMMMMFMFMMMWFFFMWWWCWSFPWPPPWSSMFFPCCCCSSPCSPCSSSSFPSFCP'[i]}));
+const BIO={F:'Forest',M:'Meadow',W:'Freshwater',C:'Coast',S:'Sky',P:'High Country'};
+const STY={st:{n:'Standard',tag:'DAILY PULL'},holo:{n:'Holo',tag:'✦ HOLO',w:7,m:2},px:{n:'Pixel',tag:'▦ PIXEL',w:4,m:3},sk:{n:'Field Sketch',tag:'✎ FIELD SKETCH',w:3,m:3},nt:{n:'Nightfall',tag:'☾ NIGHTFALL',w:2,m:5},gd:{n:'Gilded',tag:'♛ GILDED',w:.8,m:10}};
+const SORD=['st','holo','px','sk','nt','gd'];
+const CHASE=10, FEAT=.03;
 const TOTAL=CARDS.length;
 const PACKS={
  std:{name:'Trail Pack',cls:'',icon:'🌲',slots:['a','a','a'],note:'3 cards'},
@@ -335,15 +395,33 @@ function settle(k){ // grant rewards after a change on day k
 
 /* ---------- packs ---------- */
 function pick(o){let t=0;for(const k in o)t+=o[k];let x=Math.random()*t;for(const k in o){x-=o[k];if(x<0)return k}return Object.keys(o)[0]}
+const cnt=(r,st)=>st==='holo'?r.f:st==='st'?r.n-r.f-Object.values(r.v||{}).reduce((a,b)=>a+b,0):((r.v||{})[st]||0);
+const styles=id=>{const r=S.cards[id];return r?SORD.filter(s=>cnt(r,s)>0):[]};
+const best=id=>{const s=styles(id);return s[s.length-1]||'st'};
+const styleTotal=()=>CARDS.reduce((a,c)=>a+styles(c.id).length,0);
+const luck=()=>{const s=streak();return s>=30?2:s>=14?1.5:s>=7?1.25:1};
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function featured(){const pool=CARDS.filter(c=>c.r!=='C'&&c.r!=='U'),h=hash('dp'+key(today()));return{c:pool[h%pool.length],st:SORD[1+(h>>>9)%5]}}
+function rollStyle(force){const L=force?1:luck(),w={};let sum=0;for(const s of SORD.slice(1)){w[s]=STY[s].w*L;sum+=w[s]}if(!force)w.st=Math.max(0,100-sum);return pick(w)}
+function checkSets(){
+ S.sets=S.sets||{};
+ for(const b in BIO)if(!S.sets[b]&&CARDS.filter(c=>c.b===b).every(c=>S.cards[c.id])){S.sets[b]=1;give('gold',BIO[b]+' set complete');setTimeout(()=>toast('🏆 '+BIO[b]+' set complete: Gold Pack'),700)}
+ if(!S.sets.all&&owned()===TOTAL){S.sets.all=1;give('summit','All '+TOTAL+' collected');setTimeout(()=>toast('🏔️ Every card collected: Summit Pack'),1200)}
+}
 function rollPack(t){
- const res=PACKS[t].slots.map(s=>{const r=pick(ODDS[s]),pool=CARDS.filter(c=>c.r===r);return{c:pool[Math.floor(Math.random()*pool.length)],foil:Math.random()<FOIL}});
- res.sort((a,b)=>ORDER.indexOf(a.c.r)-ORDER.indexOf(b.c.r)||a.foil-b.foil);
+ const F=featured(),slots=PACKS[t].slots;S.chase=(S.chase||0)+1;const chase=S.chase>=CHASE;if(chase)S.chase=0;
+ const res=slots.map((s,i)=>{
+  if(Math.random()<FEAT)return{c:F.c,st:Math.random()<.4?F.st:rollStyle(false),feat:true};
+  const r=pick(ODDS[s]),pool=CARDS.filter(c=>c.r===r);
+  return{c:pool[Math.floor(Math.random()*pool.length)],st:rollStyle(s==='r'||s==='e'||(chase&&i===slots.length-1))}});
+ res.sort((a,b)=>ORDER.indexOf(a.c.r)-ORDER.indexOf(b.c.r)||SORD.indexOf(a.st)-SORD.indexOf(b.st));
  for(const x of res){
-  const rec=S.cards[x.c.id]||(S.cards[x.c.id]={n:0,f:0});
-  x.isNew=rec.n===0;x.newFoil=x.foil&&rec.f===0&&!x.isNew;rec.n++;if(x.foil)rec.f++;
-  x.shards=(x.isNew||x.newFoil)?0:DUPE[x.c.r]*(x.foil?2:1);S.shards+=x.shards;
+  const r=S.cards[x.c.id]||(S.cards[x.c.id]={n:0,f:0,v:{}});if(!r.v)r.v={};
+  x.isNew=r.n===0;x.newStyle=!x.isNew&&cnt(r,x.st)===0;r.n++;
+  if(x.st==='holo')r.f++;else if(x.st!=='st')r.v[x.st]=(r.v[x.st]||0)+1;
+  x.shards=(x.isNew||x.newStyle)?0:DUPE[x.c.r]*(STY[x.st].m||1);S.shards+=x.shards;
  }
- S.opened++;return res;
+ S.opened++;checkSets();return res;
 }
 
 /* ---------- sound ---------- */
@@ -359,7 +437,20 @@ const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;$('#toasts').appendChild(t);setTimeout(()=>t.remove(),3100)}
-function cardHTML(c,foil){return `<div class="card r${c.r}${foil?' foil':''}"><div class="inner"><div class="top"><span>${c.n}</span><s>${RN[c.r]}</s></div><div class="art"><span>${c.e}</span></div><div class="fl">${esc(c.f)}</div><div class="ft"><span>${foil?'✦ FOIL':'DAILY PULL'}</span><span>${pad(c.id)}/${TOTAL}</span></div></div></div>`}
+const PX={},SQ=new Set([47,58,63,69]);
+function pix(e){if(PX[e])return PX[e];try{const c=document.createElement('canvas');c.width=c.height=22;const x=c.getContext('2d');x.font='17px serif';x.textAlign='center';x.textBaseline='middle';x.fillText(e,11,12);return PX[e]=c.toDataURL()}catch(_){return''}}
+function pine(x,y,h,f){const n=v=>v.toFixed(1);return `<path fill="var(--${f})" d="M${x} ${n(y-h)}l${n(h*.3)} ${n(h*.55)}h${n(-h*.12)}l${n(h*.2)} ${n(h*.45)}h${n(-h*.76)}l${n(h*.2)} ${n(-h*.45)}h${n(-h*.12)}Z"/>`}
+const SCN={
+ F:`<circle cx="76" cy="24" r="9" fill="var(--sun)"/><path fill="var(--g1)" d="M0 62Q25 48 50 60T100 54V100H0Z"/>${pine(14,74,26,'g2')}${pine(34,70,20,'g2')}${pine(66,72,24,'g2')}${pine(86,76,30,'g2')}<path fill="var(--g3)" d="M0 84Q50 72 100 86V100H0Z"/>${pine(4,96,26,'g3')}${pine(96,98,22,'g3')}`,
+ M:`<circle cx="24" cy="24" r="10" fill="var(--sun)"/><path fill="var(--g1)" d="M0 64Q30 48 60 62T100 56V100H0Z"/><path fill="var(--g2)" d="M0 78Q40 62 100 80V100H0Z"/><path fill="var(--g3)" d="M0 92Q50 82 100 94V100H0Z"/><g fill="#fff"><circle cx="12" cy="84" r="1.3"/><circle cx="30" cy="80" r="1.1"/><circle cx="70" cy="83" r="1.3"/><circle cx="88" cy="88" r="1.1"/></g><g fill="var(--sun)"><circle cx="20" cy="90" r="1.2"/><circle cx="56" cy="86" r="1.2"/><circle cx="80" cy="92" r="1.2"/></g>`,
+ W:`<circle cx="72" cy="22" r="8" fill="var(--sun)"/><path fill="var(--g1)" d="M0 50Q10 40 20 48T40 46T60 50T80 44T100 50V60H0Z"/><path fill="var(--g2)" d="M0 58H100V100H0Z"/><g stroke="#ffffff66" stroke-width="1" fill="none"><path d="M10 68h22M52 74h30M20 84h26M66 90h22"/></g><path fill="var(--g3)" d="M0 100V88Q12 82 26 100Z"/><g stroke="var(--g3)" stroke-width="1.4"><path d="M6 90V72M11 90V68M16 94V76"/></g>`,
+ C:`<circle cx="50" cy="54" r="14" fill="var(--sun)"/><path fill="var(--g1)" d="M0 56H100V100H0Z"/><path fill="var(--g2)" d="M0 70Q12.5 63 25 70T50 70T75 70T100 70V100H0Z"/><path fill="var(--g3)" d="M0 85Q12.5 78 25 85T50 85T75 85T100 85V100H0Z"/><g stroke="#ffffff77" stroke-width="1" fill="none"><path d="M38 62h24M44 66h12"/></g>`,
+ S:`<g fill="#fff"><circle cx="12" cy="12" r=".9"/><circle cx="34" cy="20" r=".7"/><circle cx="58" cy="9" r=".9"/><circle cx="82" cy="18" r=".8"/><circle cx="92" cy="34" r=".7"/><circle cx="20" cy="36" r=".7"/></g><g fill="#ffffff55"><ellipse cx="24" cy="58" rx="20" ry="6"/><ellipse cx="38" cy="54" rx="14" ry="6"/><ellipse cx="76" cy="44" rx="18" ry="5"/><ellipse cx="66" cy="48" rx="12" ry="5"/></g><path fill="var(--g2)" d="M0 82Q30 70 60 82T100 78V100H0Z"/><path fill="var(--g3)" d="M0 90Q50 80 100 92V100H0Z"/>`,
+ P:`<circle cx="80" cy="22" r="9" fill="var(--sun)"/><path fill="var(--g1)" d="M0 72L22 34L40 62L62 24L84 60L100 44V100H0Z"/><path fill="#fff" d="M62 24l7 11l-5-2l-3 4l-4-4l-2 2ZM22 34l5 8l-4-1l-3 3l-2-3Z"/><path fill="var(--g2)" d="M0 78Q30 64 56 78T100 74V100H0Z"/><path fill="var(--g3)" d="M0 90Q50 80 100 92V100H0Z"/>${pine(10,96,20,'g3')}${pine(90,98,24,'g3')}`
+};
+const scene=b=>`<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${SCN[b]}</svg>`;
+function cardHTML(c,st){st=STY[st]?st:'st';const full=st==='nt'||st==='gd',em=st==='px'?`<img alt="" src="${pix(c.e)}">`:c.e;
+ return `<div class="card r${c.r} b${c.b} ${st}${full?' full':''}${SQ.has(c.id)?' sq':''}"><div class="inner"><div class="top"><span>${c.n}</span><s>${RN[c.r]}</s></div><div class="art">${scene(c.b)}<span class="em">${em}</span></div><div class="fl">${esc(c.f)}</div><div class="ft"><span>${STY[st].tag}</span><span>${pad(c.id)}/${TOTAL}</span></div></div></div>`}
 function packHTML(t,big){const P=PACKS[t],lbl=`<div class="lbl"><em>DAILY PULL</em><i>${P.icon}</i><b>${P.name}</b><u>${P.slots.length} CARDS</u></div>`;
  return big?`<div class="pack bigpack ${P.cls}" id="bp"><div class="lid"></div><div class="tear" id="tear"></div><div class="body"><div class="shine"></div>${lbl}</div></div>`:`<div class="pack ${P.cls}"><div class="shine"></div>${lbl}</div>`}
 
@@ -375,6 +466,8 @@ function vToday(){
  <div class="two"><button class="big ${r.move===1?'on':''}" data-a="move" data-v="1">10+ minutes<small>Trail Pack</small></button><button class="big ${r.move===2?'on':''}" data-a="move" data-v="2">Full workout<small>+ Silver Pack</small></button></div></div>
  <div class="panel"><div class="task"><div class="ic">🍗</div><div class="tx"><b>Protein first</b><small>Protein led my meals · +${PAY} shards</small></div><button class="tog ${r.protein?'on':''}" data-a="flag" data-v="protein">✓</button></div></div>
  <div class="panel"><div class="task"><div class="ic">📏</div><div class="tx"><b>${esc(S.rule)}</b><small>My one rule · +${PAY} shards</small></div><button class="tog ${r.rule?'on':''}" data-a="flag" data-v="rule">✓</button></div></div>`;
+ {const F=featured(),has=styles(F.c.id),L=luck();
+ h+=`<h2>Today's featured card</h2><div class="panel feat">${cardHTML(F.c,F.st)}<div><b>${F.c.n}</b><div style="color:var(--${F.c.r});font-size:13px;font-weight:700">${RN[F.c.r]} · ${STY[F.st].n}</div><p class="mut" style="margin:6px 0 0">Boosted in every pack you open today. A different card is featured tomorrow.</p><p class="mut" style="margin:6px 0 0">${has.includes(F.st)?'You own this one.':has.length?'You own it in another style.':'Not in your binder yet.'}${L>1?' Streak luck ×'+L+'.':''}</p></div></div>`}
  h+=`<h2>Weekly boss</h2><div class="panel"><div class="task"><div class="ic">🏆</div><div class="tx"><b>3 full workouts</b><small>${ws.full>=3?'Beaten. Gold Pack delivered.':(3-ws.full)+' to go for a Gold Pack'}</small></div></div><div class="pips">${[0,1,2].map(i=>`<div class="pip ${ws.full>i?'on':''}"></div>`).join('')}</div></div>`;
  h+=`<h2>This week</h2><div class="panel"><div class="week">${ws.days.map(x=>{const kk=key(x.d),r=x.r;let c='',s='';if(r.move===2){c='full';s='✓'}else if(r.move===1){c='mv';s='✓'}else if(r.shield){c='sh';s='🛡️'}else if(r.miss){c='miss';s='×'}
   return `<div>${'MTWTFSS'[(x.d.getDay()+6)%7]}<div class="dot ${c} ${kk===key(t)?'now':''}">${s}</div></div>`}).join('')}</div>
@@ -385,17 +478,21 @@ function vPacks(){
  let h=`<header><h1>Packs</h1><div class="chips"><div class="chip">💎 ${S.shards}</div></div></header>`;
  if(S.packs.length){h+=`<div class="packrow">${S.packs.map((p,i)=>`<button data-a="open" data-v="${i}">${packHTML(p.t)}<small>${esc(p.why)}</small></button>`).join('')}</div><p class="mut">Tap a pack to open it.</p>`}
  else h+=`<div class="panel" style="text-align:center;padding:34px 14px"><div style="font-size:44px">📭</div><b>No packs right now</b><p class="mut">Move for 10 minutes and one shows up.</p></div>`;
+ {const ch=S.chase||0;h+=`<h2>Chase meter</h2><div class="panel"><b>${CHASE-ch} pack${CHASE-ch===1?'':'s'} until a guaranteed special style</b><div class="bar"><i style="width:${ch/CHASE*100}%"></i></div><p class="mut" style="margin:8px 0 0">Every ${CHASE}th pack holds a Holo, Pixel, Field Sketch, Nightfall or Gilded card. Streak luck is ×${luck()} right now and rises at 7, 14 and 30 days.</p></div>`}
  h+=`<h2>Trade shards</h2><div class="panel"><p style="margin:0 0 4px">You have <b>💎 ${S.shards}</b> shards. Duplicates, protein-first days and your rule all pay out shards.</p><button class="btn pri" data-a="buy" ${S.shards<SHARD_PACK?'disabled':''}>Trade ${SHARD_PACK} shards for a Trail Pack</button></div>`;
  h+=`<h2>How packs are earned</h2><div class="panel">${Object.entries({std:'Move 10+ minutes',silver:'Finish a full workout',gold:'Beat the weekly boss, or hit a streak milestone',summit:'Streak of 30, 60, 90, 180, 365 days'}).map(([t,w])=>`<div class="task" style="margin:8px 0"><div class="ic">${PACKS[t].icon}</div><div class="tx"><b>${PACKS[t].name}</b><small>${w} · ${PACKS[t].note}</small></div></div>`).join('')}</div>`;
  return h;
 }
 function vColl(){
- const n=owned(),foils=Object.values(S.cards).filter(c=>c.f).length;
- let h=`<header><h1>Collection</h1><div class="chips"><div class="chip">${n}/${TOTAL}</div></div></header><div class="panel"><b>${Math.round(n/TOTAL*100)}% complete</b> <span class="mut">· ${foils} foil${foils===1?'':'s'}</span><div class="bar"><i style="width:${n/TOTAL*100}%"></i></div></div>`;
+ const n=owned(),stn=styleTotal(),max=TOTAL*SORD.length;
+ let h=`<header><h1>Binder</h1><div class="chips"><div class="chip">${n}/${TOTAL}</div></div></header><div class="panel"><b>${n} of ${TOTAL} cards</b> <span class="mut">· ${stn} of ${max} styles</span><div class="bar"><i style="width:${n/TOTAL*100}%"></i></div><p class="mut" style="margin:8px 0 0">Every card comes in six art styles. The dots under a card show which you have.</p></div>`;
+ h+=`<h2>Sets</h2><div class="panel">${Object.keys(BIO).map(b=>{const set=CARDS.filter(c=>c.b===b),have=set.filter(c=>S.cards[c.id]).length;return `<div class="setrow"><b>${BIO[b]}</b><div class="bar"><i style="width:${have/set.length*100}%"></i></div><span>${have}/${set.length}${have===set.length?' ✓':''}</span></div>`}).join('')}<p class="mut" style="margin:8px 0 0">Finish a set for a Gold Pack.</p></div>`;
  for(const r of ORDER.slice().reverse()){const set=CARDS.filter(c=>c.r===r),have=set.filter(c=>S.cards[c.id]).length;
-  h+=`<h2 style="color:var(--${r})">${RN[r]} · ${have}/${set.length}</h2><div class="grid">${set.map(c=>{const o=S.cards[c.id];return o?`<button data-a="show" data-v="${c.id}">${o.n>1?`<span class="cnt">×${o.n}</span>`:''}${cardHTML(c,o.f>0)}</button>`:`<div class="card locked"><div class="inner">?</div></div>`}).join('')}</div>`}
+  h+=`<h2 style="color:var(--${r})">${RN[r]} · ${have}/${set.length}</h2><div class="grid">${set.map(c=>{const o=S.cards[c.id],ss=styles(c.id);return o?`<button data-a="show" data-v="${c.id}">${o.n>1?`<span class="cnt">×${o.n}</span>`:''}${cardHTML(c,best(c.id))}<div class="sty">${SORD.map(s=>`<i class="${ss.includes(s)?'on':''}"></i>`).join('')}</div></button>`:`<div><div class="card locked"><div class="inner">?</div></div><div class="sty">${SORD.map(()=>'<i></i>').join('')}</div></div>`}).join('')}</div>`}
  return h;
 }
+function showCardModal(id,st){const c=CARDS[id-1],o=S.cards[id],ss=styles(id);st=ss.includes(st)?st:best(id);
+ $('#modal').innerHTML=`<div style="width:min(78vw,320px)"><div data-x>${cardHTML(c,st)}</div><div class="schips">${SORD.map(s=>`<button class="${s===st?'on':''}" data-a="vst" data-v="${id}:${s}" ${ss.includes(s)?'':'disabled'}>${STY[s].n}${cnt(o,s)>1?' ×'+cnt(o,s):''}</button>`).join('')}</div><p class="mut" style="text-align:center">${ss.length} of ${SORD.length} styles · tap the card to close</p></div>`;$('#modal').className='show'}
 function vProg(){
  const st=streak(),L=level(),full=Object.values(S.days).filter(d=>d.move===2).length,act=Object.values(S.days).filter(d=>d.move>=1).length,W=S.weights;
  let h=`<header><h1>Progress</h1><div class="chips"><div class="chip">${L.name}</div></div></header><div class="stats">
@@ -408,13 +505,13 @@ function vProg(){
  h+=`<div class="row" style="margin-top:10px"><input id="wt" type="number" inputmode="decimal" step="0.1" placeholder="Weight in lb"><button class="btn" style="margin:0" data-a="weigh">Log</button></div></div>`;
  h+=`<h2>Settings</h2><div class="panel"><label class="mut">My one rule</label><div class="row" style="margin-top:6px"><input id="rule" value="${esc(S.rule)}" maxlength="40"><button class="btn" style="margin:0;flex:none;width:80px" data-a="rule">Save</button></div>
  <button class="btn" data-a="mute">Sound: ${S.mute?'off':'on'}</button><button class="btn" data-a="export">Back up my progress</button><button class="btn" data-a="import">Restore from backup</button><button class="btn" style="color:#e88" data-a="reset">Start over</button></div>`;
- h+=`<div class="panel"><details><summary>How the game works</summary><ul><li>Move 10+ minutes and the day counts. That earns a Trail Pack and keeps the streak.</li><li>A full workout adds a Silver Pack. Three in a week (Mon to Sun) beats the boss for a Gold Pack.</li><li>Protein-first and your one rule each pay ${PAY} shards. All three in a day pays ${PAY} more. ${SHARD_PACK} shards buys a pack.</li><li>Miss a day and a shield covers it automatically. Miss two in a row and the streak resets, shield or not.</li><li>Five days moved in a week makes it a solid week and earns a shield (you can hold ${MAX_SHIELDS}). Solid weeks are what raise your level.</li><li>You can fill in yesterday, but nothing older.</li><li>${TOTAL} cards, 5 rarities, and about 1 in 16 cards is a foil. Your progress is saved in this browser on this device, so back it up now and then.</li></ul></details></div>`;
+ h+=`<div class="panel"><details><summary>How the game works</summary><ul><li>Move 10+ minutes and the day counts. That earns a Trail Pack and keeps the streak.</li><li>A full workout adds a Silver Pack. Three in a week (Mon to Sun) beats the boss for a Gold Pack.</li><li>Protein-first and your one rule each pay ${PAY} shards. All three in a day pays ${PAY} more. ${SHARD_PACK} shards buys a pack.</li><li>Miss a day and a shield covers it automatically. Miss two in a row and the streak resets, shield or not.</li><li>Five days moved in a week makes it a solid week and earns a shield (you can hold ${MAX_SHIELDS}). Solid weeks are what raise your level.</li><li>You can fill in yesterday, but nothing older.</li><li>${TOTAL} cards in 5 rarities, and each one comes in 6 art styles: Standard, Holo, Pixel, Field Sketch, Nightfall and Gilded. Special styles show up more as your streak grows, and every ${CHASE}th pack guarantees one.</li><li>One rare-or-better card is featured each day and is boosted in that day's packs.</li><li>Finishing a set (Forest, Meadow, Freshwater, Coast, Sky, High Country) pays a Gold Pack.</li><li>Your progress is saved in this browser on this device, so back it up now and then.</li></ul></details></div>`;
  return h;
 }
 function spark(W){if(W.length<2)return'';const v=W.slice(-16).map(x=>x.w),mn=Math.min(...v),mx=Math.max(...v),s=mx-mn||1;const pts=v.map((y,i)=>(i/(v.length-1)*96+2).toFixed(1)+','+(34-(y-mn)/s*28).toFixed(1)).join(' ');return `<svg width="100" height="40" viewBox="0 0 100 40"><polyline points="${pts}" fill="none" stroke="#7ee0a1" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`}
 function render(){
  $('#app').innerHTML={today:vToday,packs:vPacks,coll:vColl,prog:vProg}[tab]();
- $('#nav').innerHTML=[['today','✅','Today'],['packs','🎁','Packs'],['coll','🃏','Cards'],['prog','📈','Progress']].map(t=>`<button class="${tab===t[0]?'on':''}" data-a="tab" data-v="${t[0]}"><i>${t[1]}</i>${t[2]}${t[0]==='packs'&&S.packs.length?`<span class="badge">${S.packs.length}</span>`:''}</button>`).join('');
+ $('#nav').innerHTML=[['today','✅','Today'],['packs','🎁','Packs'],['coll','🃏','Binder'],['prog','📈','Progress']].map(t=>`<button class="${tab===t[0]?'on':''}" data-a="tab" data-v="${t[0]}"><i>${t[1]}</i>${t[2]}${t[0]==='packs'&&S.packs.length?`<span class="badge">${S.packs.length}</span>`:''}</button>`).join('');
 }
 
 /* ---------- pack opening ---------- */
@@ -435,26 +532,29 @@ function openPack(i){
  const up=()=>{if(done)return;if(sx!==null&&parseFloat(tear.style.width||0)<8)rip();else tear.style.width='0';sx=null};
  bp.addEventListener('pointerup',up);bp.addEventListener('pointercancel',()=>{sx=null;if(!done)tear.style.width='0'});
 }
+const special=x=>ORDER.indexOf(x.c.r)>=2||x.st!=='st';
 function showCard(){
- const x=OP.res[OP.i],r=x.c.r,hot=ORDER.indexOf(r)>=2;
- const ov=$('#ov');ov.style.setProperty('--glow',GLOW[r]);
- ov.innerHTML=`<div class="halo" id="halo"></div><div class="stage"><div class="flip" id="flip" data-a="flip"><div class="back ${hot?'hot':''}">🌲</div><div class="face">${cardHTML(x.c,x.foil)}</div></div></div>
- <div class="tag ${x.shards?'dup':'new'}" id="tag">${x.isNew?'NEW CARD':x.newFoil?'NEW FOIL':'DUPLICATE · +'+x.shards+' 💎'}</div>
+ const x=OP.res[OP.i],r=x.c.r,hot=special(x);
+ const ov=$('#ov');ov.style.setProperty('--glow',x.st==='gd'?'#ffc857':x.st==='nt'?'#8f7bff':GLOW[r]);
+ const sn=x.st!=='st'?' · '+STY[x.st].n.toUpperCase():'';
+ ov.innerHTML=`<div class="halo" id="halo"></div><div class="stage"><div class="flip" id="flip" data-a="flip"><div class="back ${hot?'hot':''}">🌲</div><div class="face">${cardHTML(x.c,x.st)}</div></div></div>
+ <div class="tag ${x.shards?'dup':'new'}" id="tag">${x.isNew?'NEW CARD'+sn:x.newStyle?'NEW STYLE'+sn:'DUPLICATE'+sn+' · +'+x.shards+' 💎'}</div>
  <div class="dots">${OP.res.map((_,j)=>`<i class="${j<=OP.i?'on':''}"></i>`).join('')}</div><div class="hint" id="hint">${hot?'Something good in here. Tap to flip':'Tap to flip'}</div>`;
  OP.flipped=false;
 }
 function flipTap(){
  const f=$('#flip');if(!f||OP.lock)return;
- if(!OP.flipped){OP.flipped=true;f.classList.add('flipped');const x=OP.res[OP.i],r=x.c.r;chime(r);
-  if(ORDER.indexOf(r)>=2||x.foil){$('#halo').classList.add('on');buzz(r==='L'?[60,40,60,40,200]:[40,30,80])}else buzz(15);
-  $('#tag').classList.add('show');$('#hint').textContent=OP.i<OP.res.length-1?'Tap for the next card':'Tap to finish';return}
+ if(!OP.flipped){OP.flipped=true;f.classList.add('flipped');const x=OP.res[OP.i],r=x.c.r;chime(x.st==='gd'||x.st==='nt'?'L':x.st!=='st'&&ORDER.indexOf(r)<2?'R':r);
+  if(special(x)){$('#halo').classList.add('on');buzz(r==='L'||x.st==='gd'?[60,40,60,40,200]:[40,30,80])}else buzz(15);
+  $('#tag').classList.add('show');$('#hint').textContent=(x.feat?"Today's featured card! ":'')+(OP.i<OP.res.length-1?'Tap for the next card':'Tap to finish');return}
  OP.lock=true;f.classList.add('out');tone(300,0,.08,'square',.03);
  setTimeout(()=>{OP.lock=false;OP.i++;if(OP.i<OP.res.length)showCard();else summary()},260);
 }
 function summary(){
- const sh=OP.res.reduce((a,x)=>a+x.shards,0),nw=OP.res.filter(x=>x.isNew).length;
- $('#ov').innerHTML=`<h1 style="margin-bottom:6px">${nw?nw+' new card'+(nw>1?'s':''):'All duplicates'}</h1><p class="mut" style="margin:0 0 18px">${sh?'+'+sh+' 💎 from duplicates · ':''}${owned()}/${TOTAL} collected</p>
- <div class="sum">${OP.res.map(x=>cardHTML(x.c,x.foil)).join('')}</div>
+ const sh=OP.res.reduce((a,x)=>a+x.shards,0),nw=OP.res.filter(x=>x.isNew).length,ns=OP.res.filter(x=>x.newStyle).length;
+ const head=[nw?nw+' new card'+(nw>1?'s':''):'',ns?ns+' new style'+(ns>1?'s':''):''].filter(Boolean).join(', ')||'All duplicates';
+ $('#ov').innerHTML=`<h1 style="margin-bottom:6px">${head}</h1><p class="mut" style="margin:0 0 18px">${sh?'+'+sh+' 💎 from duplicates · ':''}${owned()}/${TOTAL} cards · ${styleTotal()} styles</p>
+ <div class="sum">${OP.res.map(x=>cardHTML(x.c,x.st)).join('')}</div>
  <div style="width:100%;max-width:320px;margin-top:22px">${S.packs.length?`<button class="btn pri" data-a="open" data-v="0">Open next pack (${S.packs.length} left)</button>`:''}<button class="btn" data-a="closeov">Done</button></div>`;
 }
 
@@ -475,7 +575,8 @@ document.addEventListener('click',e=>{
  else if(a==='flip'){flipTap()}
  else if(a==='closeov'){$('#ov').className='';$('#ov').innerHTML='';OP=null;render()}
  else if(a==='buy'){if(S.shards>=SHARD_PACK){S.shards-=SHARD_PACK;give('std','Traded shards');save();toast('🌲 Trail Pack added');render()}}
- else if(a==='show'){const c=CARDS[+v-1],o=S.cards[c.id];$('#modal').innerHTML=`<div data-x>${cardHTML(c,o.f>0)}<p class="mut" style="text-align:center">Owned ×${o.n}${o.f?' · '+o.f+' foil':''} · tap to close</p></div>`;$('#modal').className='show'}
+ else if(a==='show'){showCardModal(+v)}
+ else if(a==='vst'){const q=v.split(':');showCardModal(+q[0],q[1])}
  else if(a==='share'){share()}
  else if(a==='weigh'){const w=parseFloat($('#wt').value);if(!(w>50&&w<700)){toast('Enter a weight in pounds');return}const tk=key(today());S.weights=S.weights.filter(x=>x.d!==tk);S.weights.push({d:tk,w:Math.round(w*10)/10});save();toast('Logged');render()}
  else if(a==='rule'){const t=$('#rule').value.trim();if(t){S.rule=t;save();toast('Rule saved');render()}}
@@ -492,7 +593,7 @@ function sheet(h){$('#modal').innerHTML='<div class="panel" style="width:100%;ma
 function copyBox(title,txt){sheet('<b>'+title+'</b><textarea id="cb" rows="7" readonly style="margin-top:10px;font-size:13px">'+esc(txt)+'</textarea><button class="btn pri" data-a="copy">Copy</button>')}
 
 /* ---------- boot ---------- */
-function boot(){const notes=reconcile();save();render();notes.slice(-2).forEach((n,i)=>setTimeout(()=>toast(n),400+i*500))}
+function boot(){for(const k in S.cards)if(!S.cards[k].v)S.cards[k].v={};checkSets();const notes=reconcile();save();render();notes.slice(-2).forEach((n,i)=>setTimeout(()=>toast(n),400+i*500))}
 boot();
 let lastDay=key(today());
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&key(today())!==lastDay){lastDay=key(today());edit=0;boot()}});
